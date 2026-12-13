@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CCNA Lab</title>
+    <meta
+      name="description"
+      content="Study tools for the Cisco CCNA 200-301 v1.1 exam: study plan, lessons, packet and spanning-tree simulators, an IOS command line trainer, flashcards and practice exams."
+    />
+    <meta name="theme-color" content="#c2410c" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <div>
+          <h1>CCNA Lab</h1>
+          <p>200-301 v1.1 study tools</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Lab sections">
+        <a href="#plan">Plan</a
+        ><a href="#learn"><span class="lg">Start here</span><span class="sm">Start</span></a
+        ><a href="#packet"><span class="lg">Packet walk</span><span class="sm">Packets</span></a
+        ><a href="#stp"><span class="lg">Spanning tree</span><span class="sm">STP</span></a
+        ><a href="#subnet"><span class="lg">Subnetting</span><span class="sm">Subnets</span></a
+        ><a href="#cli">CLI</a><a href="#drill">Drill</a
+        ><a href="#cards"><span class="lg">Flashcards</span><span class="sm">Cards</span></a
+        ><a href="#exam">Exam</a>
+      </nav>
+      <label class="begtog"><input type="checkbox" id="beg" role="switch" /> Beginner mode</label>
+    </header>
+
+    <main>
+      <section class="view on" id="v-plan">
+        <div class="wrap">
+          <h2>Study plan</h2>
+          <p class="lede">
+            Day by day to exam day, following the 38 sections of Neil Anderson's Udemy course plus
+            the matching labs and drills here. If your copy of the course numbers its sections
+            differently, go by the topic names.
+          </p>
+          <div id="pl-prog"></div>
+          <div class="pgrid">
+            <div class="card today" id="pl-today"></div>
+            <div class="card" id="pl-ready"></div>
+          </div>
+          <div class="card" style="margin-top: 16px">
+            <h3>Your dates</h3>
+            <div class="pset">
+              <label>Start <input type="date" id="pl-start" /></label
+              ><label>Exam day <input type="date" id="pl-exam" /></label>
+            </div>
+            <p class="mute" style="font-size: 14px; margin: 10px 0 0">
+              About 70% of the days go to the course, the rest to practice exams, labs and weak
+              spots. Book the exam soon: v1.1 retires on Feb 2, 2027, and slots near a retirement
+              date can fill up.
+            </p>
+            <p id="pl-warn"></p>
+          </div>
+          <div class="card" style="margin-top: 16px">
+            <h3>Full schedule</h3>
+            <div id="pl-all"></div>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="v-learn">
+        <div class="wrap">
+          <h2>Start here</h2>
+          <p class="lede">
+            12 short lessons for beginners. Each one ends with a quick check and a link to the
+            matching lab. Tap any dotted-underlined word to see what it means.
+          </p>
+          <div class="learn">
+            <div>
+              <p class="lprog" id="ls-prog"></p>
+              <nav class="lsn" id="ls-list" aria-label="Lessons"></nav>
+            </div>
+            <article class="lbody" id="ls-body"><p class="mute">Loading lessons…</p></article>
+          </div>
+          <div class="card" id="gl-card">
+            <h3>Glossary</h3>
+            <input
+              type="text"
+              id="gl-f"
+              placeholder="Filter, for example ARP"
+              aria-label="Filter the glossary"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <dl id="gl-list"></dl>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="v-packet">
+        <div class="lab">
+          <div class="stage" id="st-packet">
+            <div class="legend">
+              <span><i style="background: var(--arp)"></i>ARP</span
+              ><span><i style="background: var(--blue)"></i>Echo request</span
+              ><span><i style="background: var(--rep)"></i>Echo reply</span
+              ><span><i style="background: var(--bad)"></i>Unreachable</span>
+            </div>
+            <div class="hint">
+              Drag to orbit · scroll or pinch to zoom · tap a device to see its tables
+            </div>
+          </div>
+          <aside class="side">
+            <div class="row">
+              <label
+                >From
+                <select id="pk-src"></select
+              ></label>
+              <label
+                >To
+                <select id="pk-dst"></select
+              ></label>
+              <button class="btn pri" id="pk-go">Ping</button>
+            </div>
+            <div class="card chal" id="pk-chal" hidden></div>
+            <div class="card pq" id="pk-pq" hidden></div>
+            <div class="card step" id="pk-step"></div>
+            <div class="card">
+              <h3>Frame on the wire</h3>
+              <div id="pk-frame"></div>
+            </div>
+            <div class="card">
+              <h3>
+                Device tables
+                <select id="pk-dev" aria-label="Device"></select>
+              </h3>
+              <div id="pk-tbl"></div>
+            </div>
+            <div class="card">
+              <h3>
+                All steps
+                <span class="mute" id="pk-score" style="font-size: 13px; font-weight: 400"></span>
+              </h3>
+              <div class="tl" id="pk-tl"></div>
+              <div class="row" style="margin-top: 12px">
+                <label class="tog"
+                  ><input type="checkbox" id="pk-pred" checked /> Predict each move</label
+                >
+                <label
+                  >Speed
+                  <input
+                    type="range"
+                    id="pk-speed"
+                    min="0.5"
+                    max="2.5"
+                    step="0.25"
+                    value="1"
+                    style="width: 110px; accent-color: var(--acc)"
+                /></label>
+              </div>
+              <div class="row" style="margin-top: 8px">
+                <button class="btn ghost" id="pk-clear">Clear ARP and MAC tables</button>
+                <button class="btn ghost" id="pk-fault">Troubleshooting challenge</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="v-stp">
+        <div class="lab">
+          <div class="stage" id="st-stp">
+            <div class="legend">
+              <span><i style="background: var(--ok)"></i>Root port</span
+              ><span><i style="background: var(--blue)"></i>Designated</span
+              ><span><i style="background: var(--acc)"></i>Alternate (discarding)</span
+              ><span><i style="background: var(--mute)"></i>Not decided</span>
+            </div>
+            <div class="hint">Click switches and the dots (ports) beside them · drag to orbit</div>
+          </div>
+          <aside class="side">
+            <div class="card" id="stp-task"></div>
+            <div class="row">
+              <button class="btn pri" id="stp-new">New topology</button
+              ><button class="btn ghost" id="stp-show">Reveal the answer</button
+              ><span class="mute" id="stp-rec" style="font-size: 14px"></span>
+            </div>
+            <div class="card">
+              <h3>Bridges in VLAN 1</h3>
+              <div class="tbw"><table class="tb" id="stp-tbl"></table></div>
+            </div>
+            <div class="card rules">
+              <h3>How Rapid PVST+ decides</h3>
+              <ol>
+                <li>
+                  <b>Root bridge:</b> lowest bridge ID. Priority first (default 32768 + VLAN), then
+                  lowest MAC.
+                </li>
+                <li>
+                  <b>Root port:</b> every other switch keeps its one port with the lowest total cost
+                  to the root. Ties go to the lower neighbour bridge ID, then the lower neighbour
+                  port ID.
+                </li>
+                <li>
+                  <b>Designated port:</b> each link gets one, on the side with the lower root cost
+                  (tie: lower bridge ID). All of the root's ports are designated.
+                </li>
+                <li><b>Alternate:</b> anything left discards, which breaks the loop.</li>
+              </ol>
+              <p class="cap">Port costs (short method)</p>
+              <table class="tb">
+                <tr>
+                  <th>Speed</th>
+                  <th>Cost</th>
+                </tr>
+                <tr>
+                  <td>10 Mbps</td>
+                  <td>100</td>
+                </tr>
+                <tr>
+                  <td>100 Mbps</td>
+                  <td>19</td>
+                </tr>
+                <tr>
+                  <td>1 Gbps</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td>10 Gbps</td>
+                  <td>2</td>
+                </tr>
+              </table>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="v-subnet">
+        <div class="wrap">
+          <h2>Subnetting, bit by bit</h2>
+          <p class="lede">
+            Exam topics 1.6 to 1.9. Move the prefix slider to see where the network bits end, then
+            practise until the block-size method is automatic.
+          </p>
+          <div class="grid">
+            <div class="card span">
+              <h4>Subnet explorer</h4>
+              <div class="sx-in">
+                <label
+                  >IPv4 address
+                  <input
+                    type="text"
+                    id="sx-ip"
+                    value="172.16.45.130"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    spellcheck="false"
+                    style="font-family: &quot;IBM Plex Mono&quot;, monospace; width: 190px"
+                /></label>
+                <label
+                  >Prefix /<output id="sx-pv">27</output>
+                  <input
+                    type="range"
+                    id="sx-p"
+                    min="1"
+                    max="32"
+                    value="27"
+                    aria-label="Prefix length"
+                /></label>
+              </div>
+              <div id="sx-bits" class="bits"></div>
+              <p class="mute" style="font-size: 13px; margin: 0">
+                Top row: address bits. Bottom row: mask. Blue = network bits, orange = host bits.
+                The orange-numbered octet is the interesting one.
+              </p>
+              <div id="sx-out" class="kv"></div>
+            </div>
+            <div class="card">
+              <h4>Practice</h4>
+              <p class="q" id="sp-q"></p>
+              <div class="fields" id="sp-f"></div>
+              <div class="row">
+                <button class="btn pri" id="sp-check">Check</button
+                ><button class="btn ghost" id="sp-new">New question</button
+                ><span class="streak" id="sp-streak"></span>
+              </div>
+              <div id="sp-fb"></div>
+            </div>
+            <div class="card">
+              <h4>IPv6 EUI-64 builder</h4>
+              <div class="fields">
+                <label
+                  >MAC address
+                  <input
+                    type="text"
+                    id="eu-mac"
+                    value="0050.79a1.0011"
+                    autocomplete="off"
+                    spellcheck="false"
+                /></label>
+                <label
+                  >/64 prefix
+                  <input
+                    type="text"
+                    id="eu-pfx"
+                    value="2001:db8:acad:1::"
+                    autocomplete="off"
+                    spellcheck="false"
+                /></label>
+              </div>
+              <ol class="steps" id="eu-steps"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-drill">
+        <div class="wrap">
+          <h2>Drill</h2>
+          <p class="lede">
+            If you're new, start with Foundations (the lesson questions), then work through the six
+            v1.1 domains. Subnetting, routing-table and wildcard questions are generated, so they
+            never run out. Scores are saved in this browser. Keys: 1-4 to answer, Enter for the next
+            question.
+          </p>
+          <div class="bars" id="dr-bars"></div>
+          <div class="row" style="margin-bottom: 14px">
+            <button class="btn" id="dr-all">All domains, weighted like the exam</button
+            ><label class="tog"
+              ><input type="checkbox" id="dr-weak" /> Repeat questions I missed</label
+            >
+          </div>
+          <div class="card qcard">
+            <div class="qtag"><span id="dr-tag"></span><span id="dr-sc"></span></div>
+            <div class="qq" id="dr-q"></div>
+            <div id="dr-pre"></div>
+            <div class="opts" id="dr-o"></div>
+            <div id="dr-fb"></div>
+            <div class="row" style="margin-top: 12px">
+              <button class="btn pri" id="dr-next">Next question</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="v-cli">
+        <div class="wrap">
+          <h2>CLI trainer</h2>
+          <p class="lede">
+            A simulated router and switch that take real IOS commands. Abbreviations work (conf t,
+            int g0/0, no shut, sh run). Tab completes a word, ? lists options, the up arrow recalls
+            history, and do runs show commands from config mode.
+          </p>
+          <div class="cli">
+            <div class="card">
+              <label for="cl-sel" style="display: block; margin-bottom: 4px">Lab</label
+              ><select id="cl-sel"></select>
+              <p id="cl-intro"></p>
+              <ol class="clsteps" id="cl-steps"></ol>
+              <div id="cl-done" hidden></div>
+              <div class="row">
+                <button type="button" class="btn ghost" id="cl-reset">Restart lab</button
+                ><button type="button" class="btn pri" id="cl-next">Next lab</button>
+              </div>
+            </div>
+            <div>
+              <div class="tty" id="cl-tty">
+                <pre id="cl-out"></pre>
+                <form id="cl-form" autocomplete="off">
+                  <label for="cl-in" id="cl-pr"></label
+                  ><input
+                    id="cl-in"
+                    type="text"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    aria-label="Command line"
+                  />
+                </form>
+              </div>
+              <p class="clkeys">
+                Tab: complete · ?: help · ↑ ↓: history · Ctrl+Z: back to privileged mode
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-cards">
+        <div class="wrap">
+          <h2>Flashcards</h2>
+          <p class="lede">
+            Ports, admin distances, syslog levels, commands and terms you need to know cold. Cards
+            you get right come back after 1, 2, 4, 8 and 16 days, misses come back the same day, and
+            you get up to 20 new cards a day. Keys: Space flips, 1 = missed, 2 = got it.
+          </p>
+          <div class="chips" id="fc-decks"></div>
+          <div id="fc-stats"></div>
+          <div id="fc-card"></div>
+        </div>
+      </section>
+
+      <section class="view" id="v-exam">
+        <div class="wrap">
+          <h2>Practice exam</h2>
+          <p class="lede">Timed tests weighted like the v1.1 blueprint, scored by domain.</p>
+          <div id="ex-main"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="gpop" id="gpop" role="dialog" aria-live="polite" hidden>
+      <b></b>
+      <p></p>
+      <button type="button" class="x" aria-label="Close">×</button>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/glossary.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/packet.js"></script>
+    <script src="js/stp.js"></script>
+    <script src="js/subnet.js"></script>
+    <script src="data/questions.js"></script>
+    <script src="js/drill.js"></script>
+    <script src="js/lessons.js"></script>
+    <script src="js/flashcards.js"></script>
+    <script src="js/exam.js"></script>
+    <script src="js/plan.js"></script>
+    <script src="js/cli.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
